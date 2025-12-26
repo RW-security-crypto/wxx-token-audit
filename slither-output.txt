@@ -1,0 +1,96 @@
+'C:/solc/solc.exe WXX.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,C:\users\user\desktop\audit-wxx' running
+INFO:Detectors:
+Math.mulDiv(uint256,uint256,uint256) (WXX.sol#243-322) has bitwise-xor operator ^ instead of the exponentiation operator **:
+         - inverse = (3 * denominator) ^ 2 (WXX.sol#304)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-exponentiation
+INFO:Detectors:
+Math.mulDiv(uint256,uint256,uint256) (WXX.sol#243-322) performs a multiplication on the result of a division:
+        - denominator = denominator / twos (WXX.sol#289)
+        - inverse = (3 * denominator) ^ 2 (WXX.sol#304)
+Math.mulDiv(uint256,uint256,uint256) (WXX.sol#243-322) performs a multiplication on the result of a division:
+        - denominator = denominator / twos (WXX.sol#289)
+        - inverse *= 2 - denominator * inverse (WXX.sol#308)
+Math.mulDiv(uint256,uint256,uint256) (WXX.sol#243-322) performs a multiplication on the result of a division:
+        - denominator = denominator / twos (WXX.sol#289)
+        - inverse *= 2 - denominator * inverse (WXX.sol#309)
+Math.mulDiv(uint256,uint256,uint256) (WXX.sol#243-322) performs a multiplication on the result of a division:
+        - denominator = denominator / twos (WXX.sol#289)
+        - inverse *= 2 - denominator * inverse (WXX.sol#310)
+Math.mulDiv(uint256,uint256,uint256) (WXX.sol#243-322) performs a multiplication on the result of a division:
+        - denominator = denominator / twos (WXX.sol#289)
+        - inverse *= 2 - denominator * inverse (WXX.sol#311)
+Math.mulDiv(uint256,uint256,uint256) (WXX.sol#243-322) performs a multiplication on the result of a division:
+        - denominator = denominator / twos (WXX.sol#289)
+        - inverse *= 2 - denominator * inverse (WXX.sol#312)
+Math.mulDiv(uint256,uint256,uint256) (WXX.sol#243-322) performs a multiplication on the result of a division:
+        - denominator = denominator / twos (WXX.sol#289)
+        - inverse *= 2 - denominator * inverse (WXX.sol#313)
+Math.mulDiv(uint256,uint256,uint256) (WXX.sol#243-322) performs a multiplication on the result of a division:
+        - prod0 = prod0 / twos (WXX.sol#292)
+        - result = prod0 * inverse (WXX.sol#319)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#divide-before-multiply
+INFO:Detectors:
+Math.mulDiv(uint256,uint256,uint256) (WXX.sol#243-322) uses assembly
+        - INLINE ASM (WXX.sol#250-254)
+        - INLINE ASM (WXX.sol#273-280)
+        - INLINE ASM (WXX.sol#287-296)
+Strings.toString(uint256) (WXX.sol#595-615) uses assembly
+        - INLINE ASM (WXX.sol#601-603)
+        - INLINE ASM (WXX.sol#607-609)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#assembly-usage
+INFO:Detectors:
+2 different versions of Solidity are used:
+        - Version constraint ^0.8.0 is used by:
+                -^0.8.0 (WXX.sol#12)
+                -^0.8.0 (WXX.sol#104)
+                -^0.8.0 (WXX.sol#132)
+                -^0.8.0 (WXX.sol#161)
+                -^0.8.0 (WXX.sol#192)
+                -^0.8.0 (WXX.sol#535)
+                -^0.8.0 (WXX.sol#582)
+                -^0.8.0 (WXX.sol#669)
+                -^0.8.0 (WXX.sol#919)
+                -^0.8.0 (WXX.sol#1001)
+                -^0.8.0 (WXX.sol#1031)
+                -^0.8.0 (WXX.sol#1398)
+        - Version constraint 0.8.19 is used by:
+                -0.8.19 (WXX.sol#1437)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#different-pragma-directives-are-used
+INFO:Detectors:
+AccessControl._setRoleAdmin(bytes32,bytes32) (WXX.sol#878-882) is never used and should be removed
+AccessControl._setupRole(bytes32,address) (WXX.sol#869-871) is never used and should be removed
+Context._msgData() (WXX.sol#121-123) is never used and should be removed
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dead-code
+INFO:Detectors:
+Version constraint ^0.8.0 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+        - FullInlinerNonExpressionSplitArgumentEvaluationOrder
+        - MissingSideEffectsOnSelectorAccess
+        - AbiReencodingHeadOverflowWithStaticArrayCleanup
+        - DirtyBytesArrayToStorage
+        - DataLocationChangeInInternalOverride
+        - NestedCalldataArrayAbiReencodingSizeValidation
+        - SignedImmutables
+        - ABIDecodeTwoDimensionalArrayMemory
+        - KeccakCaching.
+It is used by:
+        - ^0.8.0 (WXX.sol#12)
+        - ^0.8.0 (WXX.sol#104)
+        - ^0.8.0 (WXX.sol#132)
+        - ^0.8.0 (WXX.sol#161)
+        - ^0.8.0 (WXX.sol#192)
+        - ^0.8.0 (WXX.sol#535)
+        - ^0.8.0 (WXX.sol#582)
+        - ^0.8.0 (WXX.sol#669)
+        - ^0.8.0 (WXX.sol#919)
+        - ^0.8.0 (WXX.sol#1001)
+        - ^0.8.0 (WXX.sol#1031)
+        - ^0.8.0 (WXX.sol#1398)
+Version constraint 0.8.19 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+        - VerbatimInvalidDeduplication
+        - FullInlinerNonExpressionSplitArgumentEvaluationOrder
+        - MissingSideEffectsOnSelectorAccess.
+It is used by:
+        - 0.8.19 (WXX.sol#1437)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Slither:WXX.sol analyzed (13 contracts with 100 detectors), 17 result(s) found
+
